@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Objekte, Referenzen & Würfelspiel – Informatik lernen</title>
+  <style>
+    :root{--ink:#17243a;--muted:#58677e;--paper:#fff;--bg:#f4f6fb;--blue:#2858d8;--blue2:#eaf0ff;--green:#14734b;--red:#b64040;--line:#dce3ee;--code:#101a2c;--gold:#ffca66}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#174bb8}button{font:inherit;cursor:pointer}.hero{background:linear-gradient(130deg,#142544,#263f79 62%,#3564db);color:white;padding:48px 22px 40px}.wrap{max-width:1120px;margin:auto;padding:0 20px}.hero .wrap{padding:0}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:800;color:#c5d5ff}.hero h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;max-width:780px;margin:12px 0}.hero p{max-width:720px;color:#e3eaff;font-size:1.1rem}.hero nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.hero nav a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:7px 13px;font-size:.9rem}.hero nav a:hover{background:#ffffff1a}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:26px;align-items:start;padding-top:30px}.content{min-width:0}.side{position:sticky;top:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 4px 18px #17243a08}.card h2{margin:0 0 12px;font-size:1.6rem;line-height:1.2}.card h3{margin:20px 0 7px}.muted{color:var(--muted)}.mini{font-size:.92rem}.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.term{border:1px solid var(--line);background:#fbfcff;border-radius:12px;padding:15px}.term strong{display:block;color:#193c87;margin-bottom:4px}.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#f7f9ff;border:1px dashed #9baed0;border-radius:14px;padding:18px;margin:16px 0}.flow span{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:9px;font-weight:700}.flow b{color:var(--blue)}.steps{display:grid;gap:14px}.step{border:1px solid var(--line);border-radius:14px;overflow:hidden}.step summary{list-style:none;padding:15px 18px;background:#f8faff;cursor:pointer;display:flex;gap:12px;align-items:center;font-weight:750}.step summary::-webkit-details-marker{display:none}.num{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:white;flex:none}.stepbody{padding:16px 18px}.stepbody p{margin:0 0 10px}.stepbody ul{margin:8px 0 14px;padding-left:22px}.codebox{background:var(--code);color:#eaf0ff;border-radius:12px;overflow:hidden;margin:12px 0}.codehead{padding:8px 12px;background:#19263c;color:#b9c9e6;font-size:.8rem;display:flex;justify-content:space-between}.code{margin:0;padding:16px;overflow:auto;white-space:pre;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.editor{display:block;width:100%;min-height:220px;resize:vertical;border:1px solid #34435d;border-radius:10px;background:var(--code);color:#eaf0ff;padding:15px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}.editor.small{min-height:180px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:9px 14px;font-weight:700}.btn:hover{filter:brightness(.93)}.btn.secondary{background:#e8eef9;color:#203859}.btn.green{background:#14734b}.output{background:#0b1220;color:#d9e3f7;border-radius:9px;min-height:46px;padding:12px;white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;overflow:auto}.status{font-weight:750}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.quizq{border-top:1px solid var(--line);padding:16px 0}.quizq:first-of-type{border-top:0}.quizq p{font-weight:720;margin:0 0 9px}.option{display:block;margin:7px 0;padding:8px 11px;background:#f7f9fd;border:1px solid var(--line);border-radius:8px;cursor:pointer}.option:hover{background:var(--blue2)}.option input{margin-right:8px}.feedback{min-height:1.4em;font-size:.9rem;font-weight:650}.linklist li{margin:10px 0;overflow-wrap:anywhere}.side .card{padding:18px}.progress{height:9px;background:#e8edf5;border-radius:99px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,#2c5bd8,#55b28a);width:0;transition:width .25s}.side a{display:block;margin:7px 0;text-decoration:none}.tag{display:inline-block;background:var(--blue2);color:#244895;border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:750}.note{border-left:4px solid var(--gold);padding:11px 14px;background:#fff9e9;border-radius:0 9px 9px 0}.footer{text-align:center;color:var(--muted);padding:20px 0 40px}.fullcode{max-height:620px}.quizscore{font-size:1.1rem;font-weight:800}.hidden{display:none!important}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.side .card{display:none}.side .card:first-child{display:block}.terms{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+</head>
+<body>
+  <header class="hero"><div class="wrap">
+    <div class="eyebrow">Lernhilfe · Informatik · Klasse 12</div>
+    <h1>Objekte, Referenzen und das Würfelspiel</h1>
+    <p>Verstehe, wie Objekte miteinander arbeiten. Baue die Klassen aus dem Unterrichtscode Schritt für Schritt nach, führe Python im Browser aus und prüfe dein Wissen mit dem Quiz.</p>
+    <nav aria-label="Seitennavigation"><a href="#wissen">Grundlagen</a><a href="#programmieren">Programmier-Werkstatt</a><a href="#gesamtcode">Gesamter Code</a><a href="#quiz">Quiz</a><a href="#links">Links aus der Datei</a></nav>
+  </div></header>
+  <div class="wrap layout">
+    <main class="content">
+      <section id="wissen" class="card">
+        <span class="tag">1 · Verstehen</span><h2>Die Grundideen in einfachen Worten</h2>
+        <p>Ein Programm besteht hier aus mehreren Objekten. Jedes Objekt hat Daten und kann bestimmte Dienste ausführen. Die Objekte können sich gegenseitig zur Mitarbeit auffordern.</p>
+        <div class="terms">
+          <div class="term"><strong>Referenzvariable (Zeigervariable)</strong>Ein Name, der mit einem Objekt verknüpft ist. Die Variable verwaltet den Verweis auf dieses Objekt. Im Code zeigen etwa <code>rWuerfel1</code> und <code>rSpielKasse</code> auf andere Objekte.</div>
+          <div class="term"><strong>Beziehung</strong>Wenn ein Objekt über einen Verweis auf ein anderes Objekt zugreifen kann, besteht zwischen ihnen eine gerichtete Beziehung.</div>
+          <div class="term"><strong>Interaktion zwischen Objekten</strong>Ein Objekt sendet einem anderen eine Nachricht, damit es einen angebotenen Dienst ausführt. Zum Beispiel ruft ein Spieler <code>werfen()</code> am Würfel auf.</div>
+          <div class="term"><strong>Kennt-Beziehung</strong>Die verbundenen Objekte führen jeweils ein eigenes Eigenleben.</div>
+          <div class="term"><strong>Hat-Beziehung</strong>Ein Objekt ist für die Erzeugung und Vernichtung des verbundenen Objekts zuständig. Im Konstruktor von <code>Spieler</code> wird die eigene Kasse erzeugt.</div>
+          <div class="term"><strong>Dienst / Methode</strong>Eine Operation, die ein Objekt anderen Objekten zur Nutzung anbietet, zum Beispiel <code>einzahlen(...)</code> bei einer Kasse.</div>
+        </div>
+        <h3>Was passiert in einer Spielrunde?</h3>
+        <div class="flow" aria-label="Ablauf einer Runde"><span>Spielmanager</span><b>→</b><span>Spieler.spielen()</span><b>→</b><span>Würfel.werfen()</span><b>→</b><span>Augensumme</span><b>→</b><span>Kassen ändern sich</span></div>
+        <p>Der Spielmanager ruft für jeden Spieler <code>spielen()</code> auf. Der Spieler würfelt mit seinen beiden Würfel-Objekten, liest die Augenzahlen ab und berechnet die Summe. Je nach Summe wird Geld zwischen seiner persönlichen Kasse und der Spielkasse verschoben.</p>
+        <div class="note"><strong>Merke:</strong> Eine Nachricht funktioniert, wenn das Empfängerobjekt über eine Beziehung erreichbar ist und den aufgerufenen Dienst anbietet.</div>
+      </section>
+
+      <section id="programmieren" class="card">
+        <span class="tag">2 · Selber programmieren</span><h2>Programmier-Werkstatt</h2>
+        <p>Jede Etappe hat ein kleines Codefeld. Schreibe den Code selbst hinein und klicke auf <strong>Ausführen & prüfen</strong>. Die Laufzeit lädt beim ersten Mal aus dem Internet. Danach läuft der Python-Code in deinem Browser.</p>
+        <div class="steps">
+          <details class="step" open><summary><span class="num">1</span>Der Würfel: Zustand und Dienste</summary><div class="stepbody">
+            <p>Ein Würfel speichert seine Augenzahl in <code>self.augen</code>. <code>__init__</code> setzt den Anfangswert. <code>werfen()</code> ändert ihn. <code>getAugen()</code> gibt ihn zurück.</p>
+            <ul><li>Importiere <code>randint</code> aus <code>random</code>.</li><li>Lege mit <code>__slots__</code> das Attribut <code>augen</code> fest.</li><li>Nutze <code>randint(1, 6)</code> für einen Wurf.</li></ul>
+            <textarea class="editor small" id="code1" spellcheck="false" aria-label="Python-Code für die Würfel-Klasse">from random import randint
+
+class Wuerfel(object):
+    __slots__ = ('augen',)
+
+    def __init__(self):
+        self.augen = randint(1, 6)
+
+    def werfen(self):
+        self.augen = randint(1, 6)
+
+    def getAugen(self):
+        return self.augen
+
+w = Wuerfel()
+w.werfen()
+print("Würfel zeigt:", w.getAugen())</textarea>
+            <div class="actions"><button class="btn runstep" data-id="code1" data-test="dice">Ausführen & prüfen</button><button class="btn secondary solution" data-id="code1">Musterlösung zeigen</button></div><div class="output" id="out-code1" aria-live="polite">Bereit. Führe deinen Code aus.</div>
+          </div></details>
+          <details class="step"><summary><span class="num">2</span>Die Kasse: Marken verwalten</summary><div class="stepbody">
+            <p>Die Kasse hält ihren Stand in <code>self.stand</code>. Beim Einzahlen wird addiert, beim Auszahlen subtrahiert.</p><ul><li>Der Anfangsstand kommt als Parameter <code>pStartwert</code>.</li><li>Die Dienste bekommen einen Betrag <code>pBetrag</code>.</li><li><code>getStand()</code> liefert den aktuellen Stand.</li></ul>
+            <textarea class="editor small" id="code2" spellcheck="false" aria-label="Python-Code für die Kasse-Klasse">class Kasse(object):
+    __slots__ = ('stand',)
+
+    def __init__(self, pStartwert):
+        self.stand = pStartwert
+
+    def auszahlen(self, pBetrag):
+        self.stand = self.stand - pBetrag
+
+    def einzahlen(self, pBetrag):
+        self.stand = self.stand + pBetrag
+
+    def getStand(self):
+        return self.stand
+
+k = Kasse(20)
+k.einzahlen(5)
+k.auszahlen(3)
+print("Kassenstand:", k.getStand())</textarea>
+            <div class="actions"><button class="btn runstep" data-id="code2" data-test="cash">Ausführen & prüfen</button><button class="btn secondary solution" data-id="code2">Musterlösung zeigen</button></div><div class="output" id="out-code2" aria-live="polite">Bereit. Führe deinen Code aus.</div>
+          </div></details>
+          <details class="step"><summary><span class="num">3</span>Der Spieler: Referenzen verbinden</summary><div class="stepbody">
+            <p>Der Spieler bekommt von außen Würfel und Spielkasse. Diese Referenzen speichert er in seinen Attributen. Seine persönliche Kasse erzeugt er selbst mit <code>Kasse(pMarken)</code>.</p><ul><li><code>pName</code> wird in <code>self.name</code> gespeichert.</li><li>Die Würfel und die gemeinsame Spielkasse werden als Referenzen abgelegt.</li><li>Der Test verwendet schon fertige Würfel- und Kassenklassen als Grundlage.</li></ul>
+            <textarea class="editor small" id="code3" spellcheck="false" aria-label="Python-Code für den Spieler-Konstruktor">class Spieler(object):
+    __slots__ = ('name', 'rMeineKasse', 'rWuerfel1', 'rWuerfel2', 'rSpielKasse')
+
+    def __init__(self, pName, pMarken, pWuerfel1, pWuerfel2, pSpielKasse):
+        self.name = pName
+        self.rMeineKasse = Kasse(pMarken)
+        self.rWuerfel1 = pWuerfel1
+        self.rWuerfel2 = pWuerfel2
+        self.rSpielKasse = pSpielKasse
+
+    def getMarken(self):
+        return self.rMeineKasse.getStand()
+
+w1, w2 = Wuerfel(), Wuerfel()
+k = Kasse(0)
+sp = Spieler('Mia', 100, w1, w2, k)
+print(sp.name, sp.getMarken(), sp.rWuerfel1 is w1, sp.rSpielKasse is k)</textarea>
+            <div class="actions"><button class="btn runstep" data-id="code3" data-test="player">Ausführen & prüfen</button><button class="btn secondary solution" data-id="code3">Musterlösung zeigen</button></div><div class="output" id="out-code3" aria-live="polite">Bereit. Würfel und Kasse werden für diesen Test mitgeliefert.</div>
+          </div></details>
+          <details class="step"><summary><span class="num">4</span>Spielen: Bedingungen und Nachrichten</summary><div class="stepbody">
+            <p>Beim Spielen fordert der Spieler zuerst beide Würfel mit <code>werfen()</code> auf. Dann liest er die Ergebnisse und handelt abhängig von der Summe:</p><ul><li><strong>12:</strong> 12 Marken gehen von der Spielerkasse in die Spielkasse.</li><li><strong>11:</strong> Der gesamte aktuelle Stand der Spielkasse geht an den Spieler.</li><li><strong>Sonst:</strong> <code>11 - augenGesamt</code> Marken gehen vom Spieler zur Spielkasse.</li></ul>
+            <textarea class="editor small" id="code4" spellcheck="false" aria-label="Python-Code für die Spieler-Klasse">class Spieler(object):
+    __slots__ = ('name', 'rMeineKasse', 'rWuerfel1', 'rWuerfel2', 'rSpielKasse')
+
+    def __init__(self, pName, pMarken, pWuerfel1, pWuerfel2, pSpielKasse):
+        self.name = pName
+        self.rMeineKasse = Kasse(pMarken)
+        self.rWuerfel1 = pWuerfel1
+        self.rWuerfel2 = pWuerfel2
+        self.rSpielKasse = pSpielKasse
+
+    def spielen(self):
+        self.rWuerfel1.werfen()
+        self.rWuerfel2.werfen()
+        augenGesamt = self.rWuerfel1.getAugen() + self.rWuerfel2.getAugen()
+        if augenGesamt == 12:
+            self.rMeineKasse.auszahlen(12)
+            self.rSpielKasse.einzahlen(12)
+        elif augenGesamt == 11:
+            anzahlMarken = self.rSpielKasse.getStand()
+            self.rSpielKasse.auszahlen(anzahlMarken)
+            self.rMeineKasse.einzahlen(anzahlMarken)
+        else:
+            differenzBetrag = 11 - augenGesamt
+            self.rMeineKasse.auszahlen(differenzBetrag)
+            self.rSpielKasse.einzahlen(differenzBetrag)
+
+    def getName(self):
+        return self.name
+
+    def getMarken(self):
+        return self.rMeineKasse.getStand()
+
+w1, w2 = Wuerfel(), Wuerfel()
+k = Kasse(0)
+sp = Spieler('Mia', 100, w1, w2, k)
+sp.spielen()
+print("Spieler:", sp.getName(), "Marken:", sp.getMarken(), "Spielkasse:", k.getStand())</textarea>
+            <div class="actions"><button class="btn runstep" data-id="code4" data-test="play">Ausführen & prüfen</button><button class="btn secondary solution" data-id="code4">Musterlösung zeigen</button></div><div class="output" id="out-code4" aria-live="polite">Bereit. Würfel und Kasse werden für diesen Test mitgeliefert.</div>
+          </div></details>
+          <details class="step"><summary><span class="num">5</span>Der Spielmanager: die Runde starten</summary><div class="stepbody">
+            <p>Der Spielmanager speichert die drei Spieler-Objekte und ruft bei jedem die Methode <code>spielen()</code> auf. So werden die Objekte der Reihe nach zur Mitarbeit aufgefordert.</p><ul><li>Der Konstruktor nimmt drei Spieler entgegen.</li><li><code>spielrundeDurchfuehren()</code> ruft die Methode bei Spieler 1, 2 und 3 auf.</li></ul>
+            <textarea class="editor small" id="code5" spellcheck="false" aria-label="Python-Code für den Spielmanager">class Spielmanager(object):
+    __slots__ = ('rSpieler1', 'rSpieler2', 'rSpieler3')
+
+    def __init__(self, pSpieler1, pSpieler2, pSpieler3):
+        self.rSpieler1 = pSpieler1
+        self.rSpieler2 = pSpieler2
+        self.rSpieler3 = pSpieler3
+
+    def spielrundeDurchfuehren(self):
+        self.rSpieler1.spielen()
+        self.rSpieler2.spielen()
+        self.rSpieler3.spielen()
+
+w1, w2 = Wuerfel(), Wuerfel()
+k = Kasse(0)
+sp1 = Spieler('Winner', 100, w1, w2, k)
+sp2 = Spieler('Looser', 100, w1, w2, k)
+sp3 = Spieler('Zitterhand', 100, w1, w2, k)
+m = Spielmanager(sp1, sp2, sp3)
+m.spielrundeDurchfuehren()
+print(sp1.getMarken(), sp2.getMarken(), sp3.getMarken())</textarea>
+            <div class="actions"><button class="btn runstep" data-id="code5" data-test="manager">Ausführen & prüfen</button><button class="btn secondary solution" data-id="code5">Musterlösung zeigen</button></div><div class="output" id="out-code5" aria-live="polite">Bereit. Die Klassen davor werden für diesen Test mitgeliefert.</div>
+          </div></details>
+        </div>
+      </section>
+
+      <section id="gesamtcode" class="card"><span class="tag">3 · Alles zusammen</span><h2>Der vollständige wichtige Code</h2>
+        <p>Hier ist der gesamte Code aus der Aufgabe. Du kannst ihn verändern und mit einem Klick im Browser starten. Die Würfe sind zufällig; die Kontostände können sich deshalb bei jedem Start unterscheiden.</p>
+        <textarea id="fullcode" class="editor fullcode" spellcheck="false" aria-label="Vollständiger Python-Code">from random import randint
+
+#-----------------------------------------------------------
+# Würfel
+#-----------------------------------------------------------
+
+class Wuerfel(object):
+    __slots__ = ('augen',)
+
+    def __init__(self):
+        self.augen = randint(1, 6)
+
+    def werfen(self):
+        self.augen = randint(1, 6)
+        #print(self.augen)
+
+    def getAugen(self):
+        return self.augen
+
+#-----------------------------------------------------------
+# Kasse
+#-----------------------------------------------------------
+
+class Kasse(object):
+    __slots__ = ('stand',)
+
+    def __init__(self, pStartwert):
+        self.stand = pStartwert
+
+    def auszahlen(self, pBetrag):
+        self.stand = self.stand - pBetrag
+
+    def einzahlen(self, pBetrag):
+        self.stand = self.stand + pBetrag
+
+    def getStand(self):
+        return self.stand
+
+#-----------------------------------------------------------
+# Spieler
+#-----------------------------------------------------------
+
+class Spieler(object):
+    __slots__ = ('name', 'rMeineKasse', 'rWuerfel1', 'rWuerfel2', 'rSpielKasse')
+
+    def __init__(self, pName, pMarken, pWuerfel1, pWuerfel2, pSpielKasse):
+        self.name = pName
+        self.rMeineKasse = Kasse(pMarken)
+        self.rWuerfel1 = pWuerfel1
+        self.rWuerfel2 = pWuerfel2
+        self.rSpielKasse = pSpielKasse
+
+    def spielen(self):
+        self.rWuerfel1.werfen()
+        self.rWuerfel2.werfen()
+        augenGesamt = self.rWuerfel1.getAugen() + self.rWuerfel2.getAugen()
+        if augenGesamt == 12:
+            self.rMeineKasse.auszahlen(12)
+            self.rSpielKasse.einzahlen(12)
+        elif augenGesamt == 11:
+            anzahlMarken = self.rSpielKasse.getStand()
+            self.rSpielKasse.auszahlen(anzahlMarken)
+            self.rMeineKasse.einzahlen(anzahlMarken)
+        else:
+            differenzBetrag = 11 - augenGesamt
+            self.rMeineKasse.auszahlen(differenzBetrag)
+            self.rSpielKasse.einzahlen(differenzBetrag)
+
+    def getName(self):
+        return self.name
+
+    def getMarken(self):
+        return self.rMeineKasse.getStand()
+
+#-----------------------------------------------------------
+# Spielmanager
+#-----------------------------------------------------------
+
+class Spielmanager(object):
+    __slots__ = ('rSpieler1', 'rSpieler2', 'rSpieler3')
+
+    def __init__(self, pSpieler1, pSpieler2, pSpieler3):
+        self.rSpieler1 = pSpieler1
+        self.rSpieler2 = pSpieler2
+        self.rSpieler3 = pSpieler3
+
+    def spielrundeDurchfuehren(self):
+        self.rSpieler1.spielen()
+        self.rSpieler2.spielen()
+        self.rSpieler3.spielen()
+
+#-----------------------------------------------------------
+# Test
+#-----------------------------------------------------------
+
+w1 = Wuerfel()
+w2 = Wuerfel()
+k = Kasse(0)
+sp1 = Spieler('Winner', 100, w1, w2, k)
+sp2 = Spieler('Looser', 100, w1, w2, k)
+sp3 = Spieler('Zitterhand', 100, w1, w2, k)
+m = Spielmanager(sp1, sp2, sp3)
+
+m.spielrundeDurchfuehren()
+print(sp1.getMarken(), sp2.getMarken(), sp3.getMarken())</textarea>
+        <div class="actions"><button class="btn green" id="runfull">▶ Python ausführen</button><button class="btn secondary" id="resetfull">Code zurücksetzen</button><button class="btn secondary" id="copyfull">Code kopieren</button></div><div class="output" id="fullout" aria-live="polite">Der vollständige Test startet drei Spieler und gibt ihre Marken aus.</div>
+      </section>
+
+      <section id="quiz" class="card"><span class="tag">4 · Wissen prüfen</span><h2>Quiz: Hast du es verstanden?</h2><p class="muted">Wähle pro Frage eine Antwort und klicke dann auf „Quiz auswerten“.</p>
+        <form id="quizform">
+          <div class="quizq"><p>1. Was verwaltet eine Referenzvariable laut Lernstoff?</p><label class="option"><input type="radio" name="q1" value="a">Die Speicheradresse beziehungsweise den Verweis auf ein Objekt.</label><label class="option"><input type="radio" name="q1" value="b">Nur eine feste Zahl von 1 bis 6.</label><label class="option"><input type="radio" name="q1" value="c">Den gesamten Programmtext.</label><div class="feedback" id="f1"></div></div>
+          <div class="quizq"><p>2. Wann besteht eine Beziehung zwischen zwei Objekten?</p><label class="option"><input type="radio" name="q2" value="a">Wenn beide denselben Namen haben.</label><label class="option"><input type="radio" name="q2" value="b">Wenn ein Objekt über einen Verweis auf das andere zugreifen kann.</label><label class="option"><input type="radio" name="q2" value="c">Wenn sie in verschiedenen Dateien stehen.</label><div class="feedback" id="f2"></div></div>
+          <div class="quizq"><p>3. Was passiert bei einer Interaktion zwischen Objekten?</p><label class="option"><input type="radio" name="q3" value="a">Ein Objekt sendet eine Nachricht, damit ein anderes einen Dienst ausführt.</label><label class="option"><input type="radio" name="q3" value="b">Der Computer löscht alle Objekte.</label><label class="option"><input type="radio" name="q3" value="c">Der Code wird automatisch übersetzt.</label><div class="feedback" id="f3"></div></div>
+          <div class="quizq"><p>4. Was kennzeichnet die Hat-Beziehung in der PDF?</p><label class="option"><input type="radio" name="q4" value="a">Ein Objekt verwaltet die Erzeugung und Vernichtung des verbundenen Objekts.</label><label class="option"><input type="radio" name="q4" value="b">Beide Objekte führen immer exakt dieselben Aufgaben aus.</label><label class="option"><input type="radio" name="q4" value="c">Ein Objekt wird nur einmal aufgerufen.</label><div class="feedback" id="f4"></div></div>
+          <div class="quizq"><p>5. Was macht <code>werfen()</code> im Würfel?</p><label class="option"><input type="radio" name="q5" value="a">Er setzt den Kassenstand auf null.</label><label class="option"><input type="radio" name="q5" value="b">Er weist eine neue Zufallszahl von 1 bis 6 zu.</label><label class="option"><input type="radio" name="q5" value="c">Er startet alle Spieler.</label><div class="feedback" id="f5"></div></div>
+          <div class="quizq"><p>6. Welche Summe führt dazu, dass der Spieler 12 Marken einzahlt?</p><label class="option"><input type="radio" name="q6" value="a">12</label><label class="option"><input type="radio" name="q6" value="b">11</label><label class="option"><input type="radio" name="q6" value="c">Jede Summe.</label><div class="feedback" id="f6"></div></div>
+          <div class="quizq"><p>7. Was geschieht bei einer Augensumme von 11?</p><label class="option"><input type="radio" name="q7" value="a">Der Spieler erhält den aktuellen Inhalt der Spielkasse.</label><label class="option"><input type="radio" name="q7" value="b">Der Spieler verliert immer 12 Marken.</label><label class="option"><input type="radio" name="q7" value="c">Der Spielmanager wird gelöscht.</label><div class="feedback" id="f7"></div></div>
+          <div class="quizq"><p>8. Was tut <code>spielrundeDurchfuehren()</code>?</p><label class="option"><input type="radio" name="q8" value="a">Es ruft bei allen drei gespeicherten Spielern <code>spielen()</code> auf.</label><label class="option"><input type="radio" name="q8" value="b">Es erzeugt neue Klassen.</label><label class="option"><input type="radio" name="q8" value="c">Es ändert nur den Namen des ersten Spielers.</label><div class="feedback" id="f8"></div></div>
+          <button type="submit" class="btn">Quiz auswerten</button> <button type="reset" class="btn secondary" id="quizreset">Zurücksetzen</button><p class="quizscore" id="score" aria-live="polite"></p>
+        </form>
+      </section>
+      <section id="links" class="card"><span class="tag">5 · Weiterlernen</span><h2>Links aus der PDF</h2><p>Diese Links waren im Arbeitsblatt aufgeführt:</p><ul class="linklist"><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/referenzen/konzept_referenz" target="_blank" rel="noopener noreferrer">inf-schule.de: Referenzen – Konzept Referenz</a></li><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/referenzattribute/konzept_beziehung" target="_blank" rel="noopener noreferrer">inf-schule.de: Referenzattribute – Konzept Beziehung</a></li><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/kennthatbeziehung/konzept_kennthat" target="_blank" rel="noopener noreferrer">inf-schule.de: Kennt- und Hat-Beziehung</a></li><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/interaktion/implementierung" target="_blank" rel="noopener noreferrer">inf-schule.de: Interaktion – Implementierung</a> <span class="muted">(in der PDF zweimal aufgeführt)</span></li></ul></section>
+    </main>
+    <aside class="side"><div class="card"><strong>Dein Lernfortschritt</strong><p class="mini muted" id="progresslabel">0 von 5 Etappen geprüft</p><div class="progress"><span id="progressbar"></span></div></div><div class="card"><strong>Auf dieser Seite</strong><a href="#wissen">Grundbegriffe</a><a href="#programmieren">5 Programmieretappen</a><a href="#gesamtcode">Vollständiger Code</a><a href="#quiz">8 Quizfragen</a><a href="#links">Links aus der PDF</a><hr><p class="mini muted">Zum Veröffentlichen: Lege diese Datei als <code>index.html</code> in ein GitHub-Repository und aktiviere GitHub Pages.</p></div></aside>
+  </div><footer class="footer"><div class="wrap">Lernseite auf Grundlage des bereitgestellten Arbeitsblatts.</div></footer>
+  <script>
+    const pyodideUrl = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+    let pyodidePromise;
+    function getPyodide(){ if(!pyodidePromise){pyodidePromise=loadPyodide({indexURL:pyodideUrl});} return pyodidePromise; }
+    const dicePrelude = `from random import randint\nclass Wuerfel(object):\n    __slots__ = ('augen',)\n    def __init__(self): self.augen = randint(1, 6)\n    def werfen(self): self.augen = randint(1, 6)\n    def getAugen(self): return self.augen\n`;
+    const cashPrelude = `class Kasse(object):\n    __slots__ = ('stand',)\n    def __init__(self, pStartwert): self.stand = pStartwert\n    def auszahlen(self, pBetrag): self.stand = self.stand - pBetrag\n    def einzahlen(self, pBetrag): self.stand = self.stand + pBetrag\n    def getStand(self): return self.stand\n`;
+    const playerPrelude = `from random import randint\nclass Wuerfel(object):\n    __slots__ = ('augen',)\n    def __init__(self): self.augen = randint(1,6)\n    def werfen(self): self.augen = randint(1,6)\n    def getAugen(self): return self.augen\nclass Kasse(object):\n    __slots__ = ('stand',)\n    def __init__(self,pStartwert): self.stand=pStartwert\n    def auszahlen(self,pBetrag): self.stand-=pBetrag\n    def einzahlen(self,pBetrag): self.stand+=pBetrag\n    def getStand(self): return self.stand\n`;
+    const managerPrelude = playerPrelude + `class Spieler(object):\n    __slots__ = ('name','rMeineKasse','rWuerfel1','rWuerfel2','rSpielKasse')\n    def __init__(self,pName,pMarken,pWuerfel1,pWuerfel2,pSpielKasse):\n        self.name=pName; self.rMeineKasse=Kasse(pMarken); self.rWuerfel1=pWuerfel1; self.rWuerfel2=pWuerfel2; self.rSpielKasse=pSpielKasse\n    def spielen(self):\n        self.rWuerfel1.werfen(); self.rWuerfel2.werfen()\n        augenGesamt=self.rWuerfel1.getAugen()+self.rWuerfel2.getAugen()\n        if augenGesamt==12: self.rMeineKasse.auszahlen(12); self.rSpielKasse.einzahlen(12)\n        elif augenGesamt==11:\n            anzahlMarken=self.rSpielKasse.getStand(); self.rSpielKasse.auszahlen(anzahlMarken); self.rMeineKasse.einzahlen(anzahlMarken)\n        else:\n            differenzBetrag=11-augenGesamt; self.rMeineKasse.auszahlen(differenzBetrag); self.rSpielKasse.einzahlen(differenzBetrag)\n    def getMarken(self): return self.rMeineKasse.getStand()\n`;
+    const stageSpec = {
+      dice:{prefix:"",test:`assert 'Wuerfel' in globals(), 'Lege die Klasse Wuerfel an.'\nw = Wuerfel()\nassert 1 <= w.getAugen() <= 6, 'getAugen() muss eine Zahl von 1 bis 6 liefern.'\nfor _ in range(30):\n    w.werfen()\n    assert 1 <= w.getAugen() <= 6, 'werfen() muss den Würfel auf 1 bis 6 setzen.'\nprint('✅ Würfel-Klasse funktioniert: Startwert und neue Würfe liegen zwischen 1 und 6.')`},
+      cash:{prefix:"",test:`assert 'Kasse' in globals(), 'Lege die Klasse Kasse an.'\nk = Kasse(20)\nk.einzahlen(5)\nassert k.getStand() == 25, 'einzahlen() muss den Betrag addieren.'\nk.auszahlen(3)\nassert k.getStand() == 22, 'auszahlen() muss den Betrag abziehen.'\nprint('✅ Kasse funktioniert: Einzahlen, Auszahlen und Stand stimmen.')`},
+      player:{prefix:cashPrelude+`from random import randint\nclass Wuerfel(object):\n    __slots__=('augen',)\n    def __init__(self): self.augen=randint(1,6)\n    def werfen(self): self.augen=randint(1,6)\n    def getAugen(self): return self.augen\n`,test:`assert 'Spieler' in globals(), 'Lege die Klasse Spieler an.'\nw1, w2 = Wuerfel(), Wuerfel()\nk = Kasse(0)\ns = Spieler('Mia', 100, w1, w2, k)\nassert s.name == 'Mia', 'Speichere den Namen in self.name.'\nassert s.rMeineKasse.getStand() == 100, 'Erzeuge die eigene Kasse mit pMarken.'\nassert s.rWuerfel1 is w1 and s.rWuerfel2 is w2, 'Speichere beide Würfel-Referenzen.'\nassert s.rSpielKasse is k, 'Speichere die Referenz auf die Spielkasse.'\nprint('✅ Der Spieler hält die erwarteten Referenzen und seine eigene Kasse.')`},
+      play:{prefix:playerPrelude,test:`assert 'Spieler' in globals(), 'Lege die Klasse Spieler an.'\nclass Vaster: pass\n# Fixierte Würfel machen die drei möglichen Abläufe reproduzierbar.\nclass FixedDie:\n    def __init__(self,n): self.n=n\n    def werfen(self): pass\n    def getAugen(self): return self.n\nfor a,b,expected_player,expected_pot in [(6,6,88,12),(5,6,100,0),(3,4,96,4)]:\n    pot=Kasse(0)\n    s=Spieler('Test',100,FixedDie(a),FixedDie(b),pot)\n    s.spielen()\n    assert (s.getMarken(),pot.getStand())==(expected_player,expected_pot), f'Falscher Kassenstand bei Summe {a+b}.'\nprint('✅ Die Fälle 12, 11 und sonst ändern beide Kassen wie erwartet.')`},
+      manager:{prefix:managerPrelude,test:`assert 'Spielmanager' in globals(), 'Lege die Klasse Spielmanager an.'\nclass Dummy:\n    def __init__(self): self.anzahl=0\n    def spielen(self): self.anzahl+=1\na,b,c=Dummy(),Dummy(),Dummy()\nm=Spielmanager(a,b,c)\nm.spielrundeDurchfuehren()\nassert (a.anzahl,b.anzahl,c.anzahl)==(1,1,1), 'Rufe spielen() für alle drei Spieler genau einmal auf.'\nprint('✅ Der Spielmanager hat alle drei Spieler einmal aufgerufen.')`}
+    };
+    const done = new Set();
+    function progress(){document.getElementById('progresslabel').textContent=`${done.size} von 5 Etappen geprüft`;document.getElementById('progressbar').style.width=`${done.size*20}%`;}
+    function writeOutput(id,text,ok){const el=document.getElementById(id);el.textContent=text;el.classList.toggle('status',!!ok);el.classList.toggle('ok',ok===true);el.classList.toggle('bad',ok===false);}
+    async function runStage(button){const id=button.dataset.id,kind=button.dataset.test,src=document.getElementById(id).value;button.disabled=true;writeOutput('out-'+id,'Python wird geladen …',null);try{const py=await getPyodide();py.runPython("import sys, io\nfrom contextlib import redirect_stdout\n__out = io.StringIO()");const prefix=stageSpec[kind].prefix;const test=stageSpec[kind].test;const code=prefix+"\n"+src+"\n"+test;let output;try{py.runPython(`with redirect_stdout(__out):\n`+code.split('\n').map(line=>'    '+line).join('\n'));output=py.runPython('__out.getvalue()')||'Prüfung abgeschlossen.';done.add(kind);progress();writeOutput('out-'+id,output,true);}catch(e){writeOutput('out-'+id,String(e),false);}}catch(e){writeOutput('out-'+id,'Die Python-Laufzeit konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu.\n'+e,false);}finally{button.disabled=false;}}
+    document.querySelectorAll('.runstep').forEach(b=>b.addEventListener('click',()=>runStage(b)));
+    const solutions={code1:`from random import randint\n\nclass Wuerfel(object):\n    __slots__ = ('augen',)\n    def __init__(self): self.augen = randint(1, 6)\n    def werfen(self): self.augen = randint(1, 6)\n    def getAugen(self): return self.augen`,code2:`class Kasse(object):\n    __slots__ = ('stand',)\n    def __init__(self, pStartwert): self.stand = pStartwert\n    def auszahlen(self, pBetrag): self.stand = self.stand - pBetrag\n    def einzahlen(self, pBetrag): self.stand = self.stand + pBetrag\n    def getStand(self): return self.stand`,code3:`class Spieler(object):\n    __slots__ = ('name', 'rMeineKasse', 'rWuerfel1', 'rWuerfel2', 'rSpielKasse')\n    def __init__(self, pName, pMarken, pWuerfel1, pWuerfel2, pSpielKasse):\n        self.name = pName\n        self.rMeineKasse = Kasse(pMarken)\n        self.rWuerfel1 = pWuerfel1\n        self.rWuerfel2 = pWuerfel2\n        self.rSpielKasse = pSpielKasse\n    def getMarken(self): return self.rMeineKasse.getStand()`,code4:`class Spieler(object):\n    __slots__ = ('name', 'rMeineKasse', 'rWuerfel1', 'rWuerfel2', 'rSpielKasse')\n    def __init__(self, pName, pMarken, pWuerfel1, pWuerfel2, pSpielKasse):\n        self.name = pName; self.rMeineKasse = Kasse(pMarken); self.rWuerfel1 = pWuerfel1; self.rWuerfel2 = pWuerfel2; self.rSpielKasse = pSpielKasse\n    def spielen(self):\n        self.rWuerfel1.werfen(); self.rWuerfel2.werfen()\n        augenGesamt = self.rWuerfel1.getAugen() + self.rWuerfel2.getAugen()\n        if augenGesamt == 12:\n            self.rMeineKasse.auszahlen(12); self.rSpielKasse.einzahlen(12)\n        elif augenGesamt == 11:\n            anzahlMarken = self.rSpielKasse.getStand(); self.rSpielKasse.auszahlen(anzahlMarken); self.rMeineKasse.einzahlen(anzahlMarken)\n        else:\n            differenzBetrag = 11 - augenGesamt; self.rMeineKasse.auszahlen(differenzBetrag); self.rSpielKasse.einzahlen(differenzBetrag)\n    def getName(self): return self.name\n    def getMarken(self): return self.rMeineKasse.getStand()`,code5:`class Spielmanager(object):\n    __slots__ = ('rSpieler1', 'rSpieler2', 'rSpieler3')\n    def __init__(self, pSpieler1, pSpieler2, pSpieler3):\n        self.rSpieler1 = pSpieler1; self.rSpieler2 = pSpieler2; self.rSpieler3 = pSpieler3\n    def spielrundeDurchfuehren(self):\n        self.rSpieler1.spielen(); self.rSpieler2.spielen(); self.rSpieler3.spielen()`};
+    document.querySelectorAll('.solution').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.id);t.value=solutions[b.dataset.id];t.focus();}));
+    const fullInitial=document.getElementById('fullcode').value;document.getElementById('runfull').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;writeOutput('fullout','Python wird geladen …',null);try{const py=await getPyodide();py.runPython("import sys, io\nfrom contextlib import redirect_stdout\n__fullout = io.StringIO()");const code=document.getElementById('fullcode').value;py.runPython(`with redirect_stdout(__fullout):\n`+code.split('\n').map(line=>'    '+line).join('\n'));writeOutput('fullout',py.runPython('__fullout.getvalue()')||'Ausgeführt (keine Ausgabe).',true);}catch(err){writeOutput('fullout',String(err),false);}finally{b.disabled=false;}});
+    document.getElementById('resetfull').addEventListener('click',()=>{document.getElementById('fullcode').value=fullInitial;writeOutput('fullout','Der vollständige Test startet drei Spieler und gibt ihre Marken aus.',null);});
+    document.getElementById('copyfull').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('fullcode').value);writeOutput('fullout','Code in die Zwischenablage kopiert.',true);}catch{document.getElementById('fullcode').select();writeOutput('fullout','Code markiert. Drücke Strg+C zum Kopieren.',null);}});
+    const answers={q1:'a',q2:'b',q3:'a',q4:'a',q5:'b',q6:'a',q7:'a',q8:'a'};const reasons={q1:'Die Variable verwaltet den Verweis auf ein Objekt.',q2:'Der Verweis ermöglicht den Zugriff und bildet die Beziehung.',q3:'Eine Nachricht fordert einen angebotenen Dienst an.',q4:'Bei der Hat-Beziehung ist ein Objekt für Erzeugung und Vernichtung zuständig.',q5:'werfen() weist eine neue Zufallszahl von 1 bis 6 zu.',q6:'Bei Summe 12 zahlt der Spieler 12 Marken in die Spielkasse.',q7:'Bei Summe 11 erhält der Spieler den Stand der Spielkasse.',q8:'Der Spielmanager ruft spielen() der drei gespeicherten Spieler auf.'};
+    document.getElementById('quizform').addEventListener('submit',e=>{e.preventDefault();let score=0;for(let i=1;i<=8;i++){const q='q'+i;const selected=document.querySelector(`input[name="${q}"]:checked`);const f=document.getElementById('f'+i);if(selected&&selected.value===answers[q]){score++;f.textContent='Richtig. '+reasons[q];f.className='feedback status ok';}else{f.textContent=(selected?'Noch nicht. ':'Nicht beantwortet. ')+reasons[q];f.className='feedback status bad';}}document.getElementById('score').textContent=`Ergebnis: ${score} von 8 richtig.`;});
+    document.getElementById('quizreset').addEventListener('click',()=>{setTimeout(()=>{for(let i=1;i<=8;i++){document.getElementById('f'+i).textContent='';document.getElementById('f'+i).className='feedback';}document.getElementById('score').textContent='';},0);});
+  </script>
+</body>
+</html>
