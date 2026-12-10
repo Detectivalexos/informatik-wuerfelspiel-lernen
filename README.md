@@ -1,6 +1,6 @@
 # Informatik-Lernseite: Objekte, Referenzen und Würfelspiel
 
-Diese statische Lernseite enthält vereinfachte Erklärungen der Begriffe aus dem Arbeitsblatt, fünf interaktive Python-Programmieretappen, den vollständigen markierten Code, ein Quiz und die dort aufgeführten Inf-Schule-Links.
+Diese statische Lernseite enthält vereinfachte Erklärungen der Begriffe aus dem Arbeitsblatt, fünf interaktive Python-Programmieretappen mit Musterlösungen zum Ein- und Ausblenden, einen eigenen Bereich zum schrittweisen Schreiben und Ausführen der Klassen `Spieler` und `Spielmanager` samt vollständigem Test, den vollständigen markierten Code, ein Quiz und die dort aufgeführten Inf-Schule-Links.
 
 ## Direkt öffnen
 
