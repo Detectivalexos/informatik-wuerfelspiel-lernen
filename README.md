@@ -2,6 +2,10 @@
 
 Diese statische Lernseite enthält vereinfachte Erklärungen der Begriffe aus dem Arbeitsblatt, fünf interaktive Python-Programmieretappen, den vollständigen markierten Code, ein Quiz und die dort aufgeführten Inf-Schule-Links.
 
+## Direkt öffnen
+
+Die veröffentlichte Lernseite ist hier erreichbar: https://detectivalexos.github.io/informatik-wuerfelspiel-lernen/
+
 ## Lokal ansehen
 
 Öffne `index.html` in einem aktuellen Browser. Für die Python-Ausführung wird beim ersten Start Pyodide von jsDelivr geladen; dafür braucht der Browser eine Internetverbindung.
