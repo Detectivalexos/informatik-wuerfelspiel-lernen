@@ -40,7 +40,7 @@
       </section>
 
       <section id="diagramme" class="card">
-        <span class="tag">Diagramme zeichnen</span><h2>Übe die beiden Diagramme aus der Aufgabe</h2>
+        <span class="tag">Diagramme zeichnen</span><h2>Übe die Diagramme aus der Aufgabe</h2>
         <p>In der Arbeit musst du die Beziehungen zwischen den Objekten und ihre Nachrichten selbst darstellen können. Zeichne mit dem Finger auf dem iPad oder mit der Maus in das freie Feld. Die Musterlösung bleibt zunächst verborgen.</p>
         <div class="note"><strong>Zeichnen auf dem iPad:</strong> Berühre das weiße Feld und ziehe mit dem Finger. Mit „Zeichnung löschen“ kannst du von vorne anfangen.</div>
         <h3>1. Klassendiagramm: Welche Klassen und Beziehungen gibt es?</h3>
@@ -54,17 +54,49 @@
             <defs><marker id="classArrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#17243a" stroke-width="1.4"/></marker></defs>
             <g fill="white" stroke="#17243a" stroke-width="1.5">
               <rect x="18" y="170" width="245" height="182"/><rect x="318" y="102" width="292" height="330"/><rect x="658" y="82" width="224" height="168"/><rect x="658" y="330" width="224" height="182"/>
-              <path d="M18 204H263M318 136H610M658 116H882M658 364H882"/>
+              <path d="M18 204H263M18 270H263M318 136H610M318 244H610M658 116H882M658 150H882M658 364H882M658 398H882"/>
             </g>
             <g font-family="Arial,sans-serif" fill="#17243a" font-size="14">
               <g font-weight="bold" text-anchor="middle"><text x="140" y="192">Spielmanager</text><text x="464" y="124">Spieler</text><text x="770" y="104">Wuerfel</text><text x="770" y="352">Kasse</text></g>
-              <text x="27" y="224">rSpieler1: Spieler</text><text x="27" y="242">rSpieler2: Spieler</text><text x="27" y="260">rSpieler3: Spieler</text><text x="27" y="282">Spielmanager(pSpieler1,</text><text x="27" y="300">pSpieler2, pSpieler3)</text><text x="27" y="324">spielrundeDurchfuehren()</text>
-              <text x="327" y="157">name: str</text><text x="327" y="175">marken: int</text><text x="327" y="193">rWuerfel1: Wuerfel</text><text x="327" y="211">rWuerfel2: Wuerfel</text><text x="327" y="229">rKasse: Kasse</text><text x="327" y="250">Spieler(pName, pMarken,</text><text x="327" y="268">pWuerfel1, pWuerfel2, pKasse)</text><text x="327" y="291">spielen()</text><text x="327" y="309">getName(): str</text><text x="327" y="327">getMarken(): int</text>
-              <text x="667" y="137">augen: int</text><text x="667" y="160">Wuerfel()</text><text x="667" y="181">werfen()</text>
-              <text x="667" y="385">stand: int</text><text x="667" y="408">Kasse(pStartwert: int)</text><text x="667" y="431">auszahlen(pBetrag: int)</text><text x="667" y="454">einzahlen(pBetrag: int)</text><text x="667" y="477">getStand(): int</text>
+              <text x="27" y="224">rSpieler1: Spieler</text><text x="27" y="242">rSpieler2: Spieler</text><text x="27" y="260">rSpieler3: Spieler</text><text x="27" y="291">Spielmanager(pSpieler1, pSpieler2, pSpieler3)</text><text x="27" y="315">spielrundeDurchfuehren()</text>
+              <text x="327" y="157">name: str</text><text x="327" y="173">marken: int</text><text x="327" y="189">rMeineKasse: Kasse</text><text x="327" y="205">rWuerfel1: Wuerfel</text><text x="327" y="221">rWuerfel2: Wuerfel</text><text x="327" y="237">rSpielKasse: Kasse</text><text x="327" y="262">Spieler(pName, pMarken,</text><text x="327" y="279">pWuerfel1, pWuerfel2, pSpielKasse)</text><text x="327" y="301">spielen()</text><text x="327" y="317">getName(): str</text><text x="327" y="333">getMarken(): int</text>
+              <text x="667" y="137">augen: int</text><text x="667" y="174">Wuerfel()</text><text x="667" y="192">werfen()</text>
+              <text x="667" y="385">stand: int</text><text x="667" y="422">Kasse(pStartwert: int)</text><text x="667" y="440">auszahlen(pBetrag: int)</text><text x="667" y="458">einzahlen(pBetrag: int)</text><text x="667" y="476">getStand(): int</text>
             </g>
             <g stroke="#17243a" stroke-width="1.5" fill="none" marker-end="url(#classArrow)"><path d="M263 244H318"/><path d="M610 169H658"/><path d="M610 394H658"/></g>
             <g font-family="Arial,sans-serif" fill="#17243a" font-size="14"><text x="285" y="235">3</text><text x="632" y="160">2</text></g>
+          </svg>
+        </div>
+
+        <h3 id="spielerklassendiagramm">1b. Klassendiagramm: Spieler, Würfel und beide Kassen</h3>
+        <p>Übe hier das neu ergänzte Diagramm aus deiner Abbildung. Achte besonders auf den Unterschied: Die eigene Kasse ist eine <strong>Hat-Beziehung</strong> („hat“), die Würfel und die Spielkasse sind <strong>Kennt-Beziehungen</strong> („kennt“). Zeichne die Anzahlen 1 und 2 an die passenden Verbindungen.</p>
+        <ul class="diagram-check"><li>Die Klasse Spieler hat getrennte Bereiche für Name, Attribute und Methoden.</li><li>Spieler hat eine eigene Kasse.</li><li>Spieler kennt zwei Würfel und eine Spielkasse.</li><li>Die Kassenklassen zeigen jeweils Stand und ihre Methoden.</li></ul>
+        <canvas id="playerClassCanvas" class="drawpad" width="975" height="460" aria-label="Freies Zeichenfeld für das Spieler-Klassendiagramm"></canvas>
+        <div class="actions"><button class="btn secondary" id="clearPlayerClass">Zeichnung löschen</button><button class="btn secondary" id="togglePlayerClassAnswer" aria-expanded="false" aria-controls="playerClassAnswer">Musterlösung zeigen</button></div>
+        <div id="playerClassAnswer" class="hidden"><p class="muted">Musterlösung entsprechend deiner Abbildung: Klassennamen oben, Attribute in der Mitte, Methoden unten. Die waagerechten Linien trennen die drei Bereiche.</p>
+          <svg class="answer-figure" viewBox="0 0 975 460" role="img" aria-label="Spieler-Klassendiagramm mit zwei Würfeln, eigener Kasse und Spielkasse">
+            <defs>
+              <marker id="playerArrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#111" stroke-width="1.4"/></marker>
+              <filter id="boxShadow" x="-10%" y="-10%" width="125%" height="130%"><feOffset dx="4" dy="4"/><feGaussianBlur stdDeviation="1" result="blur"/><feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.65 0 0 0 0 0.65 0 0 0 0 0.65 0 0 0 .65 0"/><feBlend in="SourceGraphic"/></filter>
+            </defs>
+            <g fill="white" stroke="#111" stroke-width="1.4" filter="url(#boxShadow)">
+              <rect x="150" y="55" width="402" height="202"/><path d="M150 91H552M150 169H552"/>
+              <rect x="680" y="15" width="100" height="91"/><path d="M680 41H780M680 63H780"/>
+              <rect x="680" y="195" width="142" height="131"/><path d="M680 221H822M680 244H822"/>
+              <rect x="270" y="326" width="142" height="136"/><path d="M270 352H412M270 375H412"/>
+            </g>
+            <g font-family="Arial,sans-serif" fill="#111" font-size="14">
+              <g font-weight="bold" text-anchor="middle"><text x="351" y="79">Spieler</text><text x="730" y="34">Wuerfel</text><text x="751" y="214">Kasse</text><text x="341" y="354">Kasse</text></g>
+              <text x="155" y="107">name: str</text><text x="155" y="121">rMeineKasse: Kasse</text><text x="155" y="135">rWuerfel1: Wuerfel</text><text x="155" y="149">rWuerfel2: Wuerfel</text><text x="155" y="163">rSpielKasse: Kasse</text>
+              <text x="155" y="185" font-size="11.5">Spieler(pWuerfel1: Wuerfel, pWuerfel2: Wuerfel, pSpielkasse: Kasse)</text><text x="155" y="203">spielen()</text><text x="155" y="221">getName(): str</text><text x="155" y="239">getMarken(): int</text>
+              <text x="684" y="59">augen: int</text><text x="684" y="82">Wuerfel()</text><text x="684" y="101">werfen()</text>
+              <text x="684" y="239">stand</text><text x="684" y="263">Kasse(pStartwert: int)</text><text x="684" y="281">auszahlen(pBetrag: int)</text><text x="684" y="299">einzahlen(pBetrag: int)</text><text x="684" y="319">getStand(): int</text>
+              <text x="274" y="370">stand</text><text x="274" y="394">Kasse(pStartwert: int)</text><text x="274" y="412">auszahlen(pBetrag: int)</text><text x="274" y="430">einzahlen(pBetrag: int)</text><text x="274" y="450">getStand(): int</text>
+              <text x="625" y="114">kennt</text><text x="625" y="197">kennt</text><text x="356" y="291">hat</text><text x="661" y="49">2</text><text x="660" y="240">1</text><text x="355" y="318">1</text>
+            </g>
+            <g stroke="#111" stroke-width="1.5" fill="none" marker-end="url(#playerArrow)"><path d="M552 145H614V55H680"/><path d="M552 145H614V255H680"/></g>
+            <path d="M341 257V326" stroke="#111" stroke-width="1.5" fill="none"/>
+            <path d="M341 257l-7 12 7-4 7 4z" fill="#111" stroke="#111"/>
           </svg>
         </div>
 
@@ -355,7 +387,7 @@ print(sp1.getMarken(), sp2.getMarken(), sp3.getMarken())</textarea>
       </section>
       <section id="links" class="card"><span class="tag">5 · Weiterlernen</span><h2>Links aus der PDF</h2><p>Diese Links waren im Arbeitsblatt aufgeführt:</p><ul class="linklist"><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/referenzen/konzept_referenz" target="_blank" rel="noopener noreferrer">inf-schule.de: Referenzen – Konzept Referenz</a></li><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/referenzattribute/konzept_beziehung" target="_blank" rel="noopener noreferrer">inf-schule.de: Referenzattribute – Konzept Beziehung</a></li><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/kennthatbeziehung/konzept_kennthat" target="_blank" rel="noopener noreferrer">inf-schule.de: Kennt- und Hat-Beziehung</a></li><li><a href="https://inf-schule.de/oop/python/spiele/beziehungen/interaktion/implementierung" target="_blank" rel="noopener noreferrer">inf-schule.de: Interaktion – Implementierung</a> <span class="muted">(in der PDF zweimal aufgeführt)</span></li></ul></section>
     </main>
-    <aside class="side"><div class="card"><strong>Dein Lernfortschritt</strong><p class="mini muted" id="progresslabel">0 von 5 Etappen geprüft</p><div class="progress"><span id="progressbar"></span></div></div><div class="card"><strong>Auf dieser Seite</strong><a href="#wissen">Grundbegriffe</a><a href="#diagramme">Klassendiagramm &amp; Sequenzdiagramm üben</a><a href="#programmieren">5 Programmieretappen</a><a href="#spielerfokus">Spieler &amp; Manager selbst schreiben</a><a href="#gesamtcode">Vollständiger Code</a><a href="#quiz">8 Quizfragen</a><a href="#links">Links aus der PDF</a><hr><p class="mini muted">Veröffentlicht mit GitHub Pages. <a href="https://github.com/Detectivalexos/informatik-wuerfelspiel-lernen">Repository auf GitHub</a></p></div></aside>
+    <aside class="side"><div class="card"><strong>Dein Lernfortschritt</strong><p class="mini muted" id="progresslabel">0 von 5 Etappen geprüft</p><div class="progress"><span id="progressbar"></span></div></div><div class="card"><strong>Auf dieser Seite</strong><a href="#wissen">Grundbegriffe</a><a href="#diagramme">Klassendiagramme &amp; Sequenzdiagramm üben</a><a href="#spielerklassendiagramm">Spieler-Beziehungsdiagramm</a><a href="#programmieren">5 Programmieretappen</a><a href="#spielerfokus">Spieler &amp; Manager selbst schreiben</a><a href="#gesamtcode">Vollständiger Code</a><a href="#quiz">8 Quizfragen</a><a href="#links">Links aus der PDF</a><hr><p class="mini muted">Veröffentlicht mit GitHub Pages. <a href="https://github.com/Detectivalexos/informatik-wuerfelspiel-lernen">Repository auf GitHub</a></p></div></aside>
   </div><footer class="footer"><div class="wrap">Lernseite auf Grundlage des bereitgestellten Arbeitsblatts.</div></footer>
   <script>
     const pyodideUrl = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
@@ -382,8 +414,9 @@ print(sp1.getMarken(), sp2.getMarken(), sp3.getMarken())</textarea>
     function toggleDiagramAnswer(button,panel){const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden');button.textContent=opening?'Musterlösung verbergen':'Musterlösung zeigen';button.setAttribute('aria-expanded',String(opening));}
     document.getElementById('toggleClassAnswer').addEventListener('click',e=>toggleDiagramAnswer(e.currentTarget,document.getElementById('classAnswer')));
     document.getElementById('toggleSequenceAnswer').addEventListener('click',e=>toggleDiagramAnswer(e.currentTarget,document.getElementById('sequenceAnswer')));
+    document.getElementById('togglePlayerClassAnswer').addEventListener('click',e=>toggleDiagramAnswer(e.currentTarget,document.getElementById('playerClassAnswer')));
     function initDrawing(canvasId,clearId){const canvas=document.getElementById(canvasId),ctx=canvas.getContext('2d'),paths=[];let active=null;function redraw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#142544';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';for(const path of paths){ctx.beginPath();path.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}}function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);active=[point(e)];paths.push(active);redraw();});canvas.addEventListener('pointermove',e=>{if(!active)return;active.push(point(e));redraw();});canvas.addEventListener('pointerup',()=>{active=null;});canvas.addEventListener('pointercancel',()=>{active=null;});document.getElementById(clearId).addEventListener('click',()=>{paths.length=0;active=null;redraw();});redraw();}
-    initDrawing('classCanvas','clearClass');initDrawing('sequenceCanvas','clearSequence');
+    initDrawing('classCanvas','clearClass');initDrawing('playerClassCanvas','clearPlayerClass');initDrawing('sequenceCanvas','clearSequence');
     document.querySelectorAll('.solution').forEach(b=>b.addEventListener('click',()=>toggleSolution(b,document.getElementById('sol-'+b.dataset.id),solutions[b.dataset.id])));
     const focusInitial=document.getElementById('focuscode').value;
     const focusSolution=`class Spieler(object):
